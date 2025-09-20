@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Magdy Math — مراجعة وحدة النهايات — 80 سؤال</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#0f1a29; --panel2:#0d1726; --ink:#eaf2ff; --muted:#9fb2c5;
+    --accent:#22c55e; --accent-2:#16a34a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Naskh Arabic",Tahoma,Arial;
+    background:linear-gradient(180deg,#0a0f1c,#0e1b2b 60%,#0a1625); color:var(--ink)
+  }
+  .wrap{max-width:1100px; margin:0 auto; padding:28px}
+  .shell{background:var(--panel2); border-radius:22px; box-shadow:0 10px 40px rgba(0,0,0,.45); overflow:hidden; border:1px solid #13243a}
+  .hero{
+    padding:30px 20px; text-align:center; border-bottom:1px solid #13243a;
+    background:radial-gradient(1000px 300px at 50% -50%, #12443c, transparent 60%),
+               radial-gradient(800px 300px at 50% -60%, #0e2a4b, transparent 60%),
+               linear-gradient(180deg,#0f1d2d,#0f1d2d)
+  }
+  .logo{
+    width:140px; height:140px; border-radius:50%; background:#0c1422; border:3px solid #21374f;
+    box-shadow:0 0 0 6px rgba(255,255,255,.03), 0 10px 30px rgba(0,0,0,.5);
+    display:grid; place-items:center; margin:0 auto 8px; overflow:hidden; color:#ffe7a3; font-weight:900; font-size:28px;
+  }
+  .logo img{width:100%; height:100%; object-fit:cover; display:block}
+  .hero .sub{color:var(--muted); letter-spacing:.4px}
+  h1{margin:14px 0 8px 0; font-size:34px; font-weight:800}
+  .area{padding:18px 22px 26px 22px}
+  .row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  .pill{background:#0f233a; color:#cce0ff; border:1px solid #1e324b; border-radius:999px; padding:10px 14px; font-weight:700}
+  .name{min-width:220px; text-align:end}
+  .timer{background:#211c14; border-color:#3c2f1a; color:#ffe8c2}
+  .card{background:var(--panel); border:1px solid #13243a; border-radius:18px; padding:16px; margin-top:14px}
+  .qtext{font-size:20px; line-height:1.9; white-space:pre-wrap}
+  .yearBadge{display:inline-block; background:#162335; color:#bcd2ea; border:1px solid #223551; padding:2px 10px; border-radius:999px; font-size:12px; margin-top:6px}
+  .choices{display:grid; gap:12px; margin-top:16px}
+  .opt{background:#0e1b2c; border:1px solid #1a2a43; border-radius:12px; padding:14px; display:flex; align-items:center; gap:12px; cursor:pointer}
+  .opt input{accent-color:var(--accent); transform:scale(1.2)}
+  .opt span.label{flex:1}
+  .btn{background:var(--accent); color:#04200f; font-weight:800; border:none; border-radius:12px; padding:12px 22px; cursor:pointer; font-size:18px; box-shadow:0 10px 25px rgba(34,197,94,.25)}
+  .btn:hover{background:var(--accent-2)}
+  .startWrap{padding:24px; display:grid; gap:16px}
+  .field{display:flex; gap:10px; justify-content:center}
+  .field input{
+    width:520px; max-width:90vw; background:#0c1626; border:1px solid #163050; color:#cfe5ff; padding:14px 16px; border-radius:14px; outline:none
+  }
+  .center{text-align:center}
+  .hr{height:1px; background:#13243a; margin:14px 0}
+  .result{padding:26px; text-align:center; display:grid; gap:10px}
+  .score{font-size:42px; font-weight:900; color:#a7ffcf}
+  .small{color:#9fb2c5}
+</style>
+
+<!-- MathJax -->
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)'], ['$', '$']], displayMath: [['\\[','\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="shell">
+    <div class="hero">
+      <div class="logo" id="logoBox">
+        <img id="logoImg" src="logo.png" alt="MAGDY MATH" onerror="this.remove(); document.getElementById('logoBox').textContent='MM'">
+      </div>
+      <div class="sub">www.magdymath.com • 0562721972</div>
+      <h1>مراجعة وحدة النهايات — <span id="countLabel">—</span> سؤال</h1>
+    </div>
+
+    <div id="screen-start" class="startWrap">
+      <div class="center small">اكتب اسمك ثم اضغط <b>Start</b>. الوقت لكل سؤال <b>4 دقائق</b>.</div>
+      <div class="field"><input id="student" placeholder="اسم الطالب"></div>
+      <div class="center"><button id="startBtn" class="btn" type="button">Start</button></div>
+      <div class="hr"></div>
+    </div>
+
+    <div id="screen-quiz" class="area" style="display:none">
+      <div class="row">
+        <div class="pill timer">الوقت المتبقي: <span id="timer">04:00</span></div>
+        <div class="pill">السؤال: <span id="qnum">1</span> / <span id="qtotal">—</span></div>
+        <div id="yearPill" class="pill" style="display:none"></div>
+        <div class="pill name">الاسم: <span id="who">—</span></div>
+      </div>
+      <div class="card">
+        <div class="qtext" id="qtext"></div>
+        <div class="yearBadge" id="yearBadge" style="display:none"></div>
+      </div>
+      <div class="choices" id="choices"></div>
+      <div class="row" style="margin-top:14px">
+        <div></div>
+        <button id="nextBtn" class="btn" type="button">التالي</button>
+      </div>
+    </div>
+
+    <div id="screen-result" class="result" style="display:none">
+      <h2>أحسنت يا <span id="who2">الطالب</span>!</h2>
+      <div class="score" id="score">0 / 0</div>
+      <div class="small" id="percent"></div>
+      <div class="center" style="margin-top:12px"><button class="btn" type="button" onclick="location.reload()">إعادة المحاولة</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========= أسئلة 66 سؤال (الموجودة سابقًا) ========= */
+/* نفس المصفوفات السابقة: base, more, extra, more2, more3, more4
+   (اختصرت هنا للحيز؛ انسختها كما أرسلتها لك في الرسالة السابقة حرفيًا)
+*/
+const base=[{year:"2022–2023",text:"قدّر طول قوس المنحنى \\(f(x)=x^3+2\\) على الفترة \\([-1,1]\\) باستخدام \\(n=2\\) قطع مستقيمة.",options:["\\(\\sqrt{2}\\)","\\(2\\sqrt{2}\\)","\\(\\sqrt{6}\\)","\\(2\\)"],ans:1},{year:"2023–2024",text:"قدّر طول قوس المنحنى \\(y=(x-1)^2\\) على الفترة \\([0,3]\\) باستخدام \\(n=2\\) قطع مستقيمة.",options:["2.81250","4.03592","5.71592","32.6717"],ans:2},{year:"2021–2022",text:"أوجد \\(\\displaystyle \\lim_{x\\to -1^+} \\frac{|x+1|}{x^2-1}\\).",options:["−1","−1/2","1","1/2"],ans:1},{year:"2019–2020",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\frac{2x-|x|}{|3x|-2x}\\) إن وُجدت.",options:["1","−3/5","0","D.N.E"],ans:3},{year:"2018–2019",text:"أوجد \\(\\displaystyle \\lim_{x\\to2} \\frac{x-2}{|x-2|}\\) إن وُجدت.",options:["0","−6","1/3","D.N.E"],ans:3},{year:"2023–2024",text:"أوجد \\(\\displaystyle \\lim_{x\\to3} \\frac{x^3-27}{x^2-9}\\).",options:["3/2","9/2","2","6"],ans:1},{year:"2022–2023",text:"إذا كانت \\(\\displaystyle \\lim_{x\\to0}\\frac{\\sin x}{x}=1\\)، فأوجد \\(\\displaystyle \\lim_{x\\to0}\\frac{\\cos^2 x-1}{2x^2}\\).",options:["1/2","1","−1","−1/2"],ans:3},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to1} \\frac{x^3-1}{x^2+2x-3}\\).",options:["0","3/4","1/4","1/2"],ans:1},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to1} \\frac{x+\\sqrt{x}-2}{x-1}\\).",options:["0","3/2","2","2/3"],ans:3},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} x^2\\,\\csc^2 x\\).",options:["0","1","2","D.N.E"],ans:0},{year:"2021–2022",text:"أوجد \\(\\displaystyle \\lim_{x\\to0^+} \\frac{\\sqrt{1-\\cos x}}{x}\\).",options:["\\(\\tfrac{\\sqrt{2}}{2}\\)","\\(\\sqrt{2}\\)","\\(\\tfrac12\\)","\\(2\\)"],ans:0},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\frac{1-e^{2x}}{1-e^{x}}\\).",options:["2","\\(\\tfrac12\\)","−2","\\(−\\tfrac12\\)"],ans:0},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\frac{3x}{3-\\sqrt{x+9}}\\).",options:["−18","0","1","−12"],ans:0},{year:"2020–2021",text:"إذا كانت \\(|g(x)-4|\\le 2(2-x)\\) صحيحة لجميع قيم \\(x\\)، فأوجد \\(\\displaystyle \\lim_{x\\to2} g(x)\\).",options:["−4","0","2","4"],ans:3},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\Big(\\frac{1}{x+2}-\\tfrac12\\Big)\\,\\Big/\\,x\\) إن وُجدت.",options:["\\(−\\tfrac14\\)","0","\\(\\tfrac14\\)","D.N.E"],ans:0},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\frac{1-\\cos x}{x\\,\\sin x}\\) إن وُجدت.",options:["0","\\(\\tfrac12\\)","2","D.N.E"],ans:1},{year:"2019–2020",text:"أوجد \\(\\displaystyle \\lim_{x\\to2} \\Big(\\frac{1}{x-2}-\\frac{4}{x^2-4}\\Big)\\) إن وُجدت.",options:["\\(\\tfrac12\\)","2","\\(\\tfrac14\\)","D.N.E"],ans:2},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\frac{1-\\cos^2 x}{x^2}\\) إن وُجدت.",options:["0","2","1","D.N.E"],ans:2},{year:"2018–2019",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\frac{x}{3-\\sqrt{x+9}}\\).",options:["−6","0","\\(\\tfrac13\\)","D.N.E"],ans:0},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{h\\to0} \\frac{(2+h)^3-8}{h}\\).",options:["12","4","8","D.N.E"],ans:0}];
+const more=[{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to2} \\frac{x^3-8}{2x^2-3x-2}\\) إن وُجدت.",options:["2","\\(\\tfrac{12}{5}\\)","\\(\\tfrac{5}{2}\\)","D.N.E"],ans:1},{year:"2017–2018",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\frac{x^2}{\\cos^2 x - 1}\\).",options:["1","0","\\(\\infty\\)","−1"],ans:3},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to1} \\frac{x^2-1}{\\sqrt{10-x}-3}\\) إن وُجدت.",options:["−6","−12","12","D.N.E"],ans:1},{year:"2023–2024",text:"حدد الفترة (الفترات) التي تكون عندها \\(f(x)=\\frac{\\sqrt{x-1}+e^x}{x^2-2}\\) متصلة.",options:["[1,\\(\\sqrt{2}\\)) \\(\\cup\\) (\\(\\sqrt{2}\\),\\(\\infty\\))","(−1,\\(\\sqrt{2}\\)) \\(\\cup\\) (\\(\\sqrt{2}\\),\\(\\infty\\))","[−1,\\(\\sqrt{2}\\)) \\(\\cup\\) (\\(\\sqrt{2}\\),\\(\\infty\\))","(1,\\(\\sqrt{2}\\)) \\(\\cup\\) (\\(\\sqrt{2}\\),\\(\\infty\\))"],ans:0},{year:"2022–2023",text:"إذا كانت \\(f(x)=\\frac{9-x^2}{mx+2}\\) متصلة على \\((−\\infty,\\infty)\\)، فأوجد قيمة \\(m\\).",options:["−1","0","1","9"],ans:1},{year:"—",text:"حدد الفترة (الفترات) التي تكون عندها \\(f(x)=\\frac{\\ln(1-x^2)}{\\sqrt{x}}\\) متصلة.",options:["(0,\\(\\infty\\))","(0,1)","(−1,1)","(1,\\(\\infty\\))"],ans:1},{year:"2021–2022",text:"حدد الفترة (الفترات) التي تكون عندها \\(f(x)=\\sqrt{9-x^2}\\) متصلة.",options:["(−3,3)","[−3,3]","(−\\infty,−3] \\(\\cup\\) [3,\\infty)","(−\\infty,−3) \\(\\cup\\) (3,\\infty)"],ans:1},{year:"2020–2021",text:"حدد قيم \\(m,n\\) التي تجعل \\(h(x)=\\begin{cases}\\dfrac{x^2-mx+2}{x-1}, & x\\ne1\\\\ n, & x=1\\end{cases}\\) متصلة عند \\(x=1\\).",options:["\\(m=3,\\ n=1\\)","\\(m=3,\\ n=−1\\)","\\(m=−3,\\ n=1\\)","\\(m=−3,\\ n=−1\\)"],ans:1},{year:"2019–2020",text:"حدد الفترة (الفترات) التي تكون عندها \\(f(x)=\\frac{\\sqrt{x+1}+e^x}{x^2-2}\\) متصلة.",options:["(−\\(\\sqrt{2}\\),−1) \\(\\cup\\) (1,\\(\\sqrt{2}\\))","[−1,\\(\\sqrt{2}\\)) \\(\\cup\\) (\\(\\sqrt{2}\\),\\(\\infty\\))","(−1,\\(\\infty\\))","(\\(\\sqrt{2}\\),\\(\\infty\\))"],ans:1},{year:"—",text:"الدالة \\(f(x)=\\begin{cases}\\sin x,& x<0\\\\ x^2,& 0\\le x\\le2\\\\ 4x-3,& x>2\\end{cases}\\). اختر العبارة الصحيحة:",options:["غير متصلة عند \\(x=2\\) فقط (غير قابلة للإزالة).","غير متصلة عند \\(x=0\\) فقط (قابلة للإزالة).","غير متصلة عند \\(x=0,2\\) وقابلة للإزالة عند \\(x=2\\).","متصلة لكل قيم \\(x\\)."],ans:0}];
+const extra=[{year:"2018–2019",text:"حدِّد مجال اتصال الدالة \\( f(x)=\\dfrac{\\ln(x^2-1)}{\\sqrt{x^2-2x}} \\).",options:["(−∞ , −1) ∪ (2 , ∞)","(−∞ , −1] ∪ [2 , ∞)","(−∞ , −1) ∪ (1 , ∞)","(−∞ , 0) ∪ (2 , ∞)"],ans:0},{year:"2017–2018",text:"حدِّد مجال اتصال الدالة \\( f(x)=\\ln(3x-6) \\).",options:["(−2 , ∞)","[2 , ∞)","(−∞ , 2)","(2 , ∞)"],ans:3},{year:"2018–2019",text:"لتكن \\( f(x)=\\begin{cases} a(\\tan^{-1}x+2), & x<0 \\\\ b\\cos\\!\\big(x+\\tfrac{\\pi}{3}\\big), & 0\\le x\\le 3 \\\\ \\ln(x-2)+x^2+1, & x>3 \\end{cases}\\). إذا كانت \\(f\\) متصلة على مجموعة الأعداد الحقيقية، فأوجد قيمتي \\(a\\) و \\(b\\).",options:["\\(a= -4.05,\\; b= -8.10\\)","\\(a\\approx -4.05,\\; b\\approx -16.20\\)","\\(a= 4.05,\\; b= 16.20\\)","\\(a= -2.02,\\; b= -16.20\\)"],ans:1},{year:"2017–2018",text:"لتكن \\( f(x)=\\begin{cases} ae^x+1, & x<0 \\\\ \\sin^{-1}\\!\\left(\\tfrac{x}{2}\\right), & 0\\le x\\le 2 \\\\ x^2-x+b, & x>2 \\end{cases}\\). إذا كانت \\(f\\) متصلة، فأوجد الزوج \\((a,b)\\).",options:["\\(a=0,\\; b=2\\)","\\(a=1,\\; b=\\tfrac{\\pi}{2}\\)","\\(a=-1,\\; b=\\tfrac{\\pi}{2}-2\\)","\\(a=-1,\\; b=2\\)"],ans:2},{year:"2023–2024",text:"عيِّن جميع خطوط التقارب الرأسية والمائل للدالة \\( f(x)=\\dfrac{x^3}{x^2+x-6} \\).",options:["\\(x=-2,\\; x=3,\\; y=x-1\\)","\\(x=-3,\\; x=2,\\; y=x+1\\)","\\(x=-2,\\; x=3,\\; y=x+1\\)","\\(x=-3,\\; x=2,\\; y=x-1\\)"],ans:3},{year:"—",text:"أوجد نهاية \\( \\displaystyle \\lim_{x\\to\\infty}(\\sqrt{4x^2-2x+1}-2x) \\).",options:["\\(0\\)","\\(1\\)","\\(-\\tfrac{1}{2}\\)","\\(\\tfrac{1}{2}\\)"],ans:2},{year:"2022–2023",text:"أوجد قيمة النهاية إن وُجدت: \\( \\displaystyle \\lim_{x\\to 0}\\sin\\!\\left(e^{-1/x^2}\\right) \\).",options:["\\(1\\)","\\(0\\)","\\(-1\\)","غير موجودة"],ans:1},{year:"—",text:"أوجد نهاية \\( \\displaystyle \\lim_{x\\to\\infty}(\\sqrt{x^2+1}-x) \\).",options:["\\(\\infty\\)","\\(0\\)","\\(1\\)","\\(\\tfrac12\\)"],ans:1},{year:"—",text:"عيِّن جميع خطوط التقارب الأفقية للدالة \\( f(x)=\\dfrac{x}{\\sqrt{x^2+1}} \\).",options:["\\(y=-1\\)","\\(y=0\\)","\\(y=1\\)","\\(y=\\pm 1\\)"],ans:3}];
+const more2=[{year:"2021–2022",text:"حدِّد كل خطوط التقارب الأفقية والرأسية للدالة \\(f(x)=\\dfrac{x^2}{4-x^2}\\).",options:["\\(x=4,\\ y=-x\\)","\\(x=-2,\\ x=2,\\ y=4x\\)","\\(x=-2,\\ x=2,\\ y=1\\)","\\(x=-2,\\ x=2,\\ y=-1\\)"],ans:3},{year:"—",text:"أوجد \\( \\displaystyle \\lim_{x\\to \\tfrac{\\pi}{2}} e^{\\tan x} \\).",options:["\\(-\\infty\\)","\\(0\\)","\\(-1\\)","\\(\\infty\\)"],ans:3},{year:"2020–2021",text:"إذا كان \\( \\displaystyle \\lim_{x\\to\\infty} \\dfrac{3x^4+mx^4-2x^3-1}{2x^4+2x^3-x}=4 \\)، فأوجد قيمة \\(m\\).",options:["\\(-2\\)","\\(\\tfrac12\\)","\\(4\\)","\\(5\\)"],ans:3},{year:"2019–2020",text:"أوجد \\( \\displaystyle \\lim_{x\\to\\infty} \\sec^{-1}\\!\\left(\\dfrac{x^2+1}{x+1}\\right) \\).",options:["\\(\\infty\\)","\\(0\\)","\\(\\pi\\)","\\(\\tfrac{\\pi}{2}\\)"],ans:3},{year:"2018–2019",text:"أوجد \\( \\displaystyle \\lim_{x\\to\\infty} \\cot^{-1} x \\).",options:["\\(1\\)","\\(0\\)","\\(-\\tfrac{\\pi}{2}\\)","\\(\\infty\\)"],ans:1},{year:"2017–2018",text:"أوجد \\( \\displaystyle \\lim_{x\\to\\infty} \\sin(\\tan^{-1} x) \\).",options:["\\(\\infty\\)","\\(1\\)","\\(0\\)","\\(-\\infty\\)"],ans:1},{year:"—",text:"أوجد \\( \\displaystyle \\lim_{x\\to\\infty} \\dfrac{6x^2-6}{3x^3+2x+1} \\).",options:["\\(\\infty\\)","\\(3\\)","\\(2\\)","\\(0\\)"],ans:3},{year:"—",text:"حدِّد خط التقارب المائل لـ \\(y=\\dfrac{x^2+1}{x-2}\\).",options:["\\(y=-2\\)","\\(y=2\\)","\\(y=x+2\\)","\\(y=x-2\\)"],ans:2}];
+const more3=[{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0} \\dfrac{3x}{2-\\sqrt{x+4}}\\).",options:["\\(-12\\)","0","12","\\(\\infty\\)"],ans:0},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to0^+} \\dfrac{\\sqrt{1-\\cos x}}{x}\\).",options:["\\(\\tfrac{1}{\\sqrt{2}}\\)","\\(-\\tfrac{1}{\\sqrt{2}}\\)","\\(\\tfrac12\\)","\\(-\\tfrac12\\)"],ans:0},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to \\tfrac{\\pi}{2}} \\dfrac{\\cos x}{2x-\\pi}\\).",options:["\\(\\tfrac12\\)","\\(-\\tfrac12\\)","0","−1"],ans:1},{year:"—",text:"أوجد \\(\\displaystyle \\lim_{x\\to16} \\dfrac{x-\\sqrt{x}-12}{\\sqrt{x}-4}\\).",options:["7","9","−1","غير موجودة"],ans:0},{year:"—",text:"أوجد قيمة \\(a\\) التي تجعل \\(\\displaystyle \\lim_{x\\to3} \\dfrac{x^2+ax-6}{x-3}\\) موجودة.",options:["1","−1","5","−5"],ans:1},{year:"—",text:"أوجد قيمة \\(a\\) التي تجعل \\(\\displaystyle \\lim_{x\\to1} \\dfrac{\\sqrt{x-a}-3}{x-1}\\) موجودة.",options:["1","8","−8","−10"],ans:2},{year:"—",text:"إذا كانت \\(\\displaystyle \\lim_{x\\to0} \\dfrac{2x}{\\ln(e^{ax})}=\\tfrac13\\)، فأوجد \\(a\\).",options:["1","2","3","6"],ans:3},{year:"—",text:"إذا كانت \\(\\displaystyle \\lim_{x\\to0} \\dfrac{\\sqrt{2+ax}-\\sqrt{2}}{x}=\\sqrt{2}\\)، فأوجد \\(a\\).",options:["2","1","8","4"],ans:3},{year:"—",text:"إذا كانت \\(f\\) كثيرة حدود و \\(\\displaystyle \\lim_{x\\to3}(f(x)+b)=2\\) و \\(\\displaystyle \\lim_{x\\to3} \\dfrac{f(x)+5}{x-3}=4\\)، فأوجد \\(b\\).",options:["7","−7","−3","3"],ans:0},{year:"—",text:"إذا كان \\(\\displaystyle \\lim_{x\\to1} \\dfrac{ax^2+bx+2}{x-1}=1\\)، فإن \\(a+b\\) يساوي:",options:["2","−2","3","−3"],ans:1}];
+const more4=[{year:"—",text:"إذا كانت \\(|g(x)-4|\\le 2(2-x)\\) لجميع قيم \\(x\\)، فأوجد \\(\\displaystyle \\lim_{x\\to2} g(x)\\).",options:["0","4","−4","8"],ans:1},{year:"—",text:"أيُّ الدوال التالية لها نقطة انفصال عند \\(x=0\\) ويمكن التخلص منها؟",options:["\\(f(x)=\\dfrac{x^2+x}{x}\\)","\\(g(x)=\\dfrac{x+1}{x^2+x}\\)","\\(h(x)=e^{\\,1/x}\\)","\\(k(x)=\\begin{cases}1,& x>0\\\\-1,& x\\le0\\end{cases}\\)"],ans:0},{year:"—",text:"ليكن \\( f(x)=\\begin{cases}\\dfrac{1}{x^2-x},& x\\le2\\\\ 1,& x>2\\end{cases}\\). عدد نقاط انفصال الدالة يساوي:",options:["1","2","3","4"],ans:2},{year:"—",text:"نوع انفصال الدالة \\( f(x)=x\\sin\\!\\left(\\tfrac{1}{x}\\right) \\) عند \\(x=0\\) هو:",options:["فجوة قابل للإزالة","قفزة","لابدّي","تذبذبي"],ans:0},{year:"—",text:"فترة اتصال الدالة \\( g(x)=\\sqrt{x^2-6x+9} \\) هي:",options:["\\((−\\infty,\\infty)\\)","\\(\\mathbb{R}\\setminus\\{-3,3\\}\\)","\\(\\mathbb{R}\\setminus\\{3\\}\\)","\\((−\\infty,3]\\)"],ans:0},{year:"—",text:"إذا كانت \\( f(x) \\) كثيرة حدود وتمر بالنقطة \\((0,−3)\\)، فأوجد قيمة \\(\\displaystyle \\lim_{x\\to0}\\big(2f(x)−\\tfrac{\\sin x}{x}\\big)\\).",options:["7","−7","−1","−6"],ans:1},{year:"—",text:"الدالة \\( f(x)=\\dfrac{e^{2x}-1}{e^x-1} \\). أيُّ اختيار يجعل الدالة موسَّعة متصلة على \\(\\mathbb{R}\\)؟",options:["\\(f(x)=\\begin{cases}e^x+1,& x\\ne0\\\\2,& x=0\\end{cases}\\)","\\(f(x)=\\begin{cases}e^x-1,& x\\ne0\\\\0,& x=0\\end{cases}\\)","\\(f(x)=\\begin{cases}e^x+1,& x\\ne0\\\\1,& x=0\\end{cases}\\)","\\(f(x)=\\begin{cases}e^x+1,& x\\ne1\\\\e,& x=1\\end{cases}\\)"],ans:0},{year:"—",text:"لتكن \\( f(x)=\\begin{cases}\\dfrac{\\sqrt{2x+1}-1}{\\sin(3x)},& x\\ne0\\\\ a,& x=0\\end{cases}\\). قيمة \\(a\\) التي تجعل \\(f\\) متصلة عند \\(x=0\\) تساوي:",options:["\\(\\tfrac13\\)","\\(-\\tfrac23\\)","\\(\\tfrac32\\)","\\(\\tfrac23\\)"],ans:0},{year:"—",text:"إذا كانت \\( f(x)=\\dfrac{x-3}{x^2+bx+6} \\) وللدالة نقطة انفصال قابلة للإزالة، فأوجد \\(b\\).",options:["7","−1","5","−5"],ans:2}];
+
+/* ========= المصفوفة الجديدة (14 مسألة) من صورك الأخيرة ========= */
+const more5 = [
+  {year:"—", text:"إذا كان للدالة \\(f\\) خط تقارب رأسي \\(x=3\\) وخط تقارب أفقي \\(y=2\\)، فأوجد \\(\\displaystyle \\lim_{x\\to\\infty} 2f(x)\\).", options:["0","2","3","4"], ans:3},
+  {year:"—", text:"إذا كانت الدالة النسبية \\(f(x)=\\dfrac{x^2-4}{q(x)}\\) لها خط تقارب رأسي \\(x=2\\)، وفجوة عند \\(x=3\\)، وخط تقارب أفقي \\(y=\\tfrac12\\). فإن \\(q(x)\\) تساوي:", options:["\\(\\tfrac12(x+2)(x-3)\\)","\\(\\tfrac12(x-2)(x-3)\\)","\\(2(x-2)(x-3)\\)","\\(2(x+2)(x-3)\\)"], ans:2},
+  {year:"—", text:"خط التقارب الأفقي للدالة \\(g(x)=\\dfrac{4x^{-1}-10}{x^{-1}+5}\\) هو:", options:["\\(y=2\\)","\\(y=-2\\)","\\(y=5\\)","\\(y=-5\\)"], ans:1},
+  {year:"—", text:"خط(خطوط) التقارب الأفقية للدالة \\(g(x)=\\dfrac{x-4}{|x|-2}\\) هي:", options:["\\(y=\\pm 1\\)","\\(y=1\\)","\\(y=-1\\)","\\(y=\\pm 2\\)"], ans:0},
+  {year:"—", text:"خط(خطوط) التقارب الرأسية للدالة \\(g(x)=\\dfrac{x-2}{|x|-2}\\) هي:", options:["\\(x=\\pm 1\\)","\\(x=2\\)","\\(x=-2\\)","\\(x=\\pm 2\\)"], ans:2},
+  {year:"—", text:"أوجد قيمة \\(a\\) التي تجعل \\(\\displaystyle \\lim_{x\\to\\infty} \\frac{|a|x^3-4}{2+3x^3}=1\\).", options:["3","1","1,−1","−3,3"], ans:3},
+  {year:"—", text:"إذا كان \\(\\displaystyle \\lim_{x\\to\\infty} \\frac{kx^2+1}{\\big(1-2x\\big)^2}=1\\)، فإن قيمة \\(k\\) تساوي:", options:["4","−4","2","−2"], ans:1},
+  {year:"—", text:"إذا كان \\(\\displaystyle \\lim_{x\\to\\infty} \\frac{ax^n+2x^3-1}{1-5x^4}=2\\)، فإن \\(a+n\\) يساوي:", options:["−2","6","−6","2"], ans:2},
+  {year:"—", text:"إذا كان \\(\\displaystyle \\lim_{x\\to\\infty} \\frac{3x^4+mx^4-2x^3-1}{2x^4+2x^3-x}=4\\)، فأوجد \\(m\\).", options:["8","5","0","4"], ans:1},
+  {year:"—", text:"إذا كان \\(\\displaystyle \\lim_{x\\to-\\infty} \\frac{x^2(k|x|-1)}{1-3x^3}=2\\)، فأوجد \\(k\\).", options:["−2","6","−6","2"], ans:1},
+  {year:"—", text:"إذا كانت الدالة \\(f(x)=\\dfrac{ax+1}{x+c}\\) لها خط تقارب أفقي \\(y=2\\) ورأسي \\(x=-3\\)، فأوجد \\(a+c\\).", options:["1","−1","5","−5"], ans:2},
+  {year:"—", text:"تمثل الدالة \\(f(t)=\\dfrac{70}{1+3e^{-0.2t}}\\) النسبة المئوية للسكان المصابين بعد زمن \\(t\\) ساعة. ما نسبة السكان عند المدى اللانهائي؟", options:["70%","23%","46%","17.5%"], ans:0},
+  {year:"—", text:"إذا كان \\(\\displaystyle \\lim_{x\\to\\infty} \\frac{x^2+2x}{x}+kx=2\\)، فأوجد \\(k\\).", options:["−1","1","0","2"], ans:0},
+  {year:"—", text:"خطوط التقارب الرأسية والمائلة للدالة \\( f(x)=\\dfrac{x^3}{x^2+x-6} \\) هي:", options:["\\(x=-3,\\ x=2,\\ y=x-1\\)","\\(x=-3,\\ x=2,\\ y=x+1\\)","\\(x=3,\\ x=-2,\\ y=x-1\\)","\\(x=3,\\ x=-2,\\ y=x+1\\)"], ans:0}
+];
+
+/* دمج جميع المصفوفات */
+const QUESTIONS = base.concat(more).concat(extra).concat(more2).concat(more3).concat(more4).concat(more5);
+
+/* ===================== منطق الاختبار ===================== */
+let idx = 0, score = 0, chosen = null;
+let seconds = 240, t = null;
+const total = QUESTIONS.length;
+
+const startScreen = document.getElementById('screen-start');
+const quizScreen  = document.getElementById('screen-quiz');
+const resScreen   = document.getElementById('screen-result');
+
+const qnum        = document.getElementById('qnum');
+const qtotal      = document.getElementById('qtotal');
+const timerEl     = document.getElementById('timer');
+const whoEl       = document.getElementById('who');
+const who2El      = document.getElementById('who2');
+const studentIn   = document.getElementById('student');
+const qtext       = document.getElementById('qtext');
+const yearBadge   = document.getElementById('yearBadge');
+const yearPill    = document.getElementById('yearPill');
+const choicesDiv  = document.getElementById('choices');
+const scoreEl     = document.getElementById('score');
+const percentEl   = document.getElementById('percent');
+const countLabel  = document.getElementById('countLabel');
+
+qtotal.textContent = total;
+countLabel.textContent = total;
+
+function renderTime(){
+  const m = String(Math.floor(seconds/60)).padStart(2,'0');
+  const s = String(seconds%60).padStart(2,'0');
+  timerEl.textContent = `${m}:${s}`;
+}
+function tick(){
+  seconds--;
+  if(seconds<=0){ clearInterval(t); next(); }
+  renderTime();
+}
+function loadQ(){
+  chosen = null;
+  seconds = 240; clearInterval(t);
+  t = setInterval(tick,1000); renderTime();
+
+  const q = QUESTIONS[idx];
+  qnum.textContent = idx+1;
+  qtext.innerHTML = q.text;
+
+  if(q.year && q.year !== "—"){
+    yearBadge.style.display='inline-block';
+    yearPill.style.display='inline-block';
+    yearBadge.textContent = "السنة: " + q.year;
+    yearPill.textContent  = "السنة: " + q.year;
+  }else{
+    yearBadge.style.display='none';
+    yearPill.style.display='none';
+  }
+
+  choicesDiv.innerHTML='';
+  q.options.forEach((op,i)=>{
+    const lab = document.createElement('label');
+    lab.className='opt';
+    lab.innerHTML = `<input type="radio" name="opt" value="${i}"><span class="label">${op}</span>`;
+    lab.addEventListener('click', ()=> chosen = i);
+    choicesDiv.appendChild(lab);
+  });
+
+  if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise(); }
+}
+function next(){
+  if(chosen === QUESTIONS[idx].ans) score++;
+  idx++;
+  if(idx < total){ loadQ(); } else { finish(); }
+}
+function finish(){
+  clearInterval(t);
+  quizScreen.style.display='none';
+  resScreen.style.display='block';
+  scoreEl.textContent = `${score} / ${total}`;
+  const pct = Math.round(score/total*100);
+  percentEl.textContent = `النسبة المئوية: ${pct}%`;
+}
+function startQuiz(){
+  const name = (studentIn.value || "").trim() || "طالب";
+  whoEl.textContent = name;
+  who2El.textContent = name;
+  startScreen.style.display='none';
+  quizScreen.style.display='block';
+  loadQ();
+}
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('nextBtn').addEventListener('click', next);
+</script>
+</body>
+</html>
